@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Golden Spoon – Menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    /* ── Reset & Base ── */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #1a1a18;
+      font-family: 'Lato', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 50px 20px;
+      gap: 60px;
+    }
+
+    h1.page-title {
+      font-family: 'Playfair Display', serif;
+      color: #e8d5a3;
+      font-size: 2.4rem;
+      letter-spacing: 0.12em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    /* ── Menu Card Wrapper ── */
+    .menu-card {
+      width: 400px;
+      height: 550px;
+      border: 3px solid rgba(232, 213, 163, 0.55);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      margin: 10px auto;
+      padding: 32px 28px 28px;
+      color: #f5f0e8;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    /* Dark overlay so text is always readable over any image */
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 8, 5, 0.60);
+      z-index: 0;
+    }
+
+    .menu-card > * { position: relative; z-index: 1; }
+
+    /* ── Background Images ── */
+    .menu-breakfast {
+      background-image: url('https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?w=800');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center top;
+    }
+
+    .menu-lunch {
+      background-image: url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center center;
+    }
+
+    .menu-dinner {
+      background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center bottom;
+    }
+
+    /* ── Header inside card ── */
+    .menu-header {
+      text-align: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(232, 213, 163, 0.5);
+      margin-bottom: 16px;
+    }
+
+    .menu-label {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #e8d5a3;
+      margin-bottom: 4px;
+    }
+
+    .menu-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      color: #fff;
+      line-height: 1.1;
+    }
+
+    .menu-tagline {
+      font-size: 0.72rem;
+      color: #c9bfa8;
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    /* ── Section Label ── */
+    .section-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #e8d5a3;
+      margin: 12px 0 6px;
+    }
+
+    /* ── Menu Item ── */
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 5px 0;
+      border-bottom: 1px dotted rgba(255,255,255,0.12);
+    }
+
+    .menu-item:last-child { border-bottom: none; }
+
+    .item-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.88rem;
+      color: #f0ebe0;
+    }
+
+    .item-desc {
+      font-size: 0.68rem;
+      color: #b0a898;
+      margin-top: 1px;
+    }
+
+    .item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      flex: 1;
+    }
+
+    .item-price {
+      font-size: 0.82rem;
+      color: #e8d5a3;
+      font-weight: 700;
+      margin-left: 12px;
+      white-space: nowrap;
+    }
+
+    /* ── Footer ── */
+    .menu-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(232, 213, 163, 0.35);
+      text-align: center;
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      color: #9a8e7a;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="page-title">The Golden Spoon</h1>
+
+  <!-- ══════════════ BREAKFAST MENU ══════════════ -->
+  <div class="menu-card menu-breakfast">
+    <div class="menu-header">
+      <div class="menu-label">Morning Service · 7 am – 11 am</div>
+      <div class="menu-title">Breakfast</div>
+      <div class="menu-tagline">Rise well. Eat beautifully.</div>
+    </div>
+
+    <div class="section-label">Small Plates</div>
+    <div class="menu-item">
+      <div class="item-info">
+        <span class="item-name">Avocado Toast</span>
+        <span class="item-desc">Sourdough, chili flakes, poached egg</span>
+      </div>
+      <span class="item-price">$12</span>
+    </div>
+    <div class="menu-item">
+      <div class="item-info">
+        <span class="item-name">Greek Yogurt Bowl</span>
+        <span class="item-desc">Honey, granola, seasonal berries</span>
+      </div>
+      <span class="item-price">$9</span>
+    </div>
+
+    <div class="section-label">Mains</div>
+    <div class="menu-item">
+      <div class="item-info">
+        <span class="item-name">Classic Benedict</span>
+        <span class="item-desc">Canadian bacon, hollandaise, English muffin</span>
+      </div>
+      <span class="item-price">$15</span>
+    </div>
+    <div class="menu-item">
+      <div class="item-info">
+        <span class="item-name">Buttermilk Pancakes</span>
+        <span class="item-desc">Maple syrup, whipped butter, blueberries</span>
+      </div>
+      <span class="item-price">$13</span>
+    </div>
+    <div class="menu-item">
+      <div class="item-info">
+        <span class="item-name">Farmer's Omelette</span>
+        <span class="item-desc">Cheddar, peppers, mushrooms, hash brown</span>
+      </div>
+      <span class="item-price">$14</span>
+    </div>
+
+    <div class="section-label">Drinks</div>
+    <div class="menu-item">
+      <div class="item-info"><span class="item-name">Cold Brew Coffee</span></div>
+      <span class="item-price">$5</span>
+    </div>
+    <div class="menu-item">
+      <div class="item-info"><span class="item-name">Fresh Orange Juice</span></div>
+      <span class="item-price">$4</span>
+    </div>
+
+    <div class="menu-footer">The Golden Spoon · Est. 2024</div>
+  </div>
+
+  <!-- ══════════════ LUNCH MENU ══════════════ -->
+  <div class="menu-card menu-lunch">
+    <div class="menu-header">
+      <div class="menu-label">Midday Service · 11 am – 3 pm</div>
+      <div class="menu-title">Lunch</div>
+      <div class="menu-tagline">Fresh. Light. Satisfying.</div>
+    </div>
+
+    <div class="section-label">Starters</div>
+    <div class="menu-item">
+      <div class="item-info">
+        <span class="item-name">Tomato Bisque</span>
+        <span class="item-desc">Roasted tomato, basil oil, crusty bread</span>
+      </div>
+      <span class="item-price">$8</span>
+    </div>
+    <div class="menu-item">
+      <div class="item-info">
+        <span class="item-name">Caesar Salad</span>
+        <span class="item-desc">Romaine, shaved parmesan, house croutons</span>
+      </div>
+      <span class="item-price">$11</span>
+    </div>
+
+    <div class="section-label">Mains</div>
+    <div class="menu-item">
+      <div class="item-info">
+        <span class="item-name">Club Sandwich</span>
+        <span class="item-desc">Turkey, bacon, lettuce, tomato, fries</span>
+      </div>
+      <span class="item-price">$16</span>
+    </div>
+    <div class="menu-item">
+      <div class="item-info">
+        <span class="item-name">Grilled Salmon Bowl</span>
+        <span class="item-desc">Brown rice, edamame, miso dressing</span>
+      </div>
+      <span class="item-price">$19</span>
+    </div>
+    <div class="menu-item">
+      <div class="item-info">
+        <span class="item-name">Mushroom Flatbread</span>
+        <span class="item-desc">Truffle oil, fontina, arugula</span>
+      </div>
+      <span class="item-price">$14</span>
+    </div>
+
+    <div class="section-label">Drinks</div>
+    <div class="menu-item">
+      <div class="item-info"><span class="item-name">Sparkling Lemonade</span></div>
+      <span class="item-price">$4</span>
+    </div>
+    <div class="menu-item">
+      <div class="item-info"><span class="item-name">Iced Herbal Tea</span></div>
+      <span class="item-price">$3</span>
+    </div>
+
+    <div class="menu-footer">The Golden Spoon · Est. 2024</div>
+  </div>
+
+  <!-- ══════════════ DINNER MENU ══════════════ -->
+  <div class="menu-card menu-dinner">
+    <div class="menu-header">
+      <div class="menu-label">Evening Service · 5 pm – 10 pm</div>
+      <div class="menu-title">Dinner</div>
+      <div class="menu-tagline">An evening worth remembering.</div>
+    </div>
+
+    <div class="section-label">Starters</div>
+    <div class="menu-item">
+      <div class="item-info">
+        <span class="item-name">Charcuterie Board</span>
+        <span class="item-desc">Cured meats, seasonal jams, artisan crackers</span>
+      </div>
+      <span class="item-price">$22</span>
+    </div>
+    <div class="menu-item">
+      <div class="item-info">
+        <span class="item-name">French Onion Soup</span>
+        <span class="item-desc">Gruyère crust, toasted baguette</span>
+      </div>
+      <span class="item-price">$12</span>
+    </div>
+
+    <div class="section-label">Mains</div>
+    <div class="menu-item">
+      <div class="item-info">
+        <span class="item-name">Filet Mignon</span>
+        <span class="item-desc">8 oz, truffle butter, asparagus, mashed potato</span>
+      </div>
+      <span class="item-price">$48</span>
+    </div>
+    <div class="menu-item">
+      <div class="item-info">
+        <span class="item-name">Pan-Seared Halibut</span>
+        <span class="item-desc">Lemon caper sauce, roasted fennel, wild rice</span>
+      </div>
+      <span class="item-price">$36</span>
+    </div>
+    <div class="menu-item">
+      <div class="item-info">
+        <span class="item-name">Braised Short Rib</span>
+        <span class="item-desc">Red wine reduction, parsnip purée, gremolata</span>
+      </div>
+      <span class="item-price">$42</span>
+    </div>
+
+    <div class="section-label">Drinks</div>
+    <div class="menu-item">
+      <div class="item-info"><span class="item-name">House Red / White Wine</span></div>
+      <span class="item-price">$12</span>
+    </div>
+    <div class="menu-item">
+      <div class="item-info"><span class="item-name">Sparkling Water</span></div>
+      <span class="item-price">$3</span>
+    </div>
+
+    <div class="menu-footer">The Golden Spoon · Est. 2024</div>
+  </div>
+
+</body>
+</html>
